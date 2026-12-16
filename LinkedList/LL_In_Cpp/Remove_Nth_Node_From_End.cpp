@@ -1,58 +1,105 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-class Node{
-    public:
+class Node {
+public:
     int data;
     Node *next;
 
-    Node(int value){
+    Node(int value) {
         data = value;
         next = nullptr;
     }
 };
-class List{
-    private:
-    Node *head;
-    Node *temp;
 
-    public:
-    List(){
+class List {
+private:
+    Node *head;
+
+public:
+    List() {
         head = nullptr;
-        temp = nullptr;
     }
-    Node *createNode(int value){
+
+    void append(int value) {
         Node *newNode = new Node(value);
-        return newNode;
-    }
-    void append(int value){
-        Node *newNode = createNode(value);
-        if(head == nullptr){
+        if (head == nullptr) {
             head = newNode;
-            temp = head;
+            return;
         }
-        temp ->next = newNode;
-        temp = newNode;
+
+        Node *curr = head;
+        while (curr->next != nullptr) {
+            curr = curr->next;
+        }
+        curr->next = newNode;
     }
-    void display(){
-        temp = head;
-        while(temp){
-            cout<<temp ->data<<" -> ";
-            temp = temp ->next;
+
+    void Delete_Nth_Node_From_End(int n) {
+        int count = 0;
+        Node *curr = head;
+        while (curr != nullptr) {
+            count++;
+            curr = curr->next;
         }
-        cout<<"nullptr";
+
+        if (n <= 0 || n > count || head == nullptr) {
+            cout << "Invalid position n.\n";
+            return;
+        }
+
+        int position = count - n;
+
+        if (position == 0) {
+            Node *toDelete = head;
+            head = head->next;
+            delete toDelete;
+            return;
+        }
+
+        Node *prev = nullptr;
+        curr = head;
+        for (int i = 0; i < position; i++) {
+            prev = curr;
+            curr = curr->next;
+        }
+
+        prev->next = curr->next;
+        delete curr;
+    }
+
+    void display() {
+        Node *curr = head;
+        while (curr != nullptr) {
+            cout << curr->data << " -> ";
+            curr = curr->next;
+        }
+        cout << "nullptr\n";
     }
 };
-int main(){
+
+int main() {
     List list;
-    int n, value;
-    cout<<"Enter Number of Nodes : ";
-    cin>>n;
-    for(int i = 1; i<= n; i++){
-        cout<<"Enter Data : ";
-        cin>>value;
+    int numNodes, value, nFromEnd;
+
+    cout << "Enter Number of Nodes : ";
+    cin >> numNodes;
+
+    for (int i = 1; i <= numNodes; i++) {
+        cout << "Enter Data : ";
+        cin >> value;
         list.append(value);
     }
+
+    cout << "Enter N (position from end to delete) : ";
+    cin >> nFromEnd;
+
+    cout << "Before delete :\n";
+    list.display();
+
+    list.Delete_Nth_Node_From_End(nFromEnd);
+
+    cout << "After deletion :\n";
     list.display();
 
     return 0;
