@@ -1,27 +1,40 @@
-ListNode* removeElements(ListNode* head, int val) {
-    if(head == nullptr){
-        head = nullptr;
-        return head;
-    }
-    ListNode *temp = head;
-    ListNode *prev = nullptr;
-    while(temp){
-    if(temp ->val ==val){
-        if(prev == nullptr){
-            head = head ->next;
-            delete temp;
-            temp = head;
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* head1, ListNode* head2) {
+        if(head1 == nullptr && head2 == nullptr){
+            return nullptr;
+        }
+        if(head1 == nullptr){
+            return head2;
+        }
+        if(head2 == nullptr){
+            return head1;
+        }
+        ListNode *head = new ListNode(0);
+        ListNode *tail = head;
+        while(head1 && head2){
+            if(head1 ->val <= head2 ->val){
+                tail ->next = head1;
+                head1 = head1 ->next;
+                tail = tail ->next;
+                tail ->next = nullptr;
+            }
+            else{
+                tail ->next = head2;
+                head2 = head2 ->next;
+                tail = tail ->next;
+                tail ->next = nullptr;
+            }
+        }
+        if(head1){
+            tail ->next = head1;
         }
         else{
-            prev ->next = temp ->next;
-            delete temp;
-            temp = prev ->next;
+            tail ->next = head2;
         }
+        tail = head;
+        head = head ->next;
+        delete tail;
+        return head;
     }
-    else{
-        prev = temp;
-        temp = temp ->next;
-    }
-  }
-   return head;
-}
+};
